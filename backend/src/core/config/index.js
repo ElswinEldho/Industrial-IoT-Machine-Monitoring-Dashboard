@@ -14,7 +14,7 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(5000),
   API_PREFIX: z.string().default('/api'),
   CORS_ORIGIN: z.string().default('http://localhost:5173'),
-  MACHINES_DATA_FILE: z.string().default('./data/machines.json'),
+  MONGODB_URI: z.string().min(1).default('mongodb://127.0.0.1:27017/plantpulse'),
 });
 
 const parsed = envSchema.safeParse(process.env);

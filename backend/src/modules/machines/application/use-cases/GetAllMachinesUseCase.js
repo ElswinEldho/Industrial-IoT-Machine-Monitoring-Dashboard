@@ -5,8 +5,8 @@ export class GetAllMachinesUseCase {
     this.machineRepository = machineRepository;
   }
 
-  async execute() {
-    const machines = await this.machineRepository.findAll();
+  async execute(filters = {}) {
+    const machines = await this.machineRepository.findAll(filters);
     return machines.map(toMachineDto);
   }
 }

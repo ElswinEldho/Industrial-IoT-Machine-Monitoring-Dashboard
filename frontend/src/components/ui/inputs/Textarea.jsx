@@ -59,12 +59,12 @@ export function Textarea({
         aria-describedby={[helperId, errorId].filter(Boolean).join(' ') || undefined}
         aria-invalid={!!error}
         className={cn(
-          'block w-full rounded-lg border bg-white px-3 py-2 text-sm text-slate-900',
-          'placeholder:text-slate-400 resize-y',
+          'block w-full rounded-lg border bg-white px-3 py-2 text-sm text-[#111827]',
+          'placeholder:text-[#64748B] resize-y',
           'transition-colors duration-150',
-          'focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500',
-          'disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-400',
-          error ? 'border-red-400 focus:ring-red-400 focus:border-red-400' : 'border-slate-300'
+          'focus:outline-none focus:ring-2 focus:ring-brand-600 focus:border-brand-600',
+          'disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-[#6B7280]',
+          error ? 'border-red-500 focus:ring-red-500 focus:border-red-500' : 'border-[#CBD5E1]'
         )}
         {...props}
       />

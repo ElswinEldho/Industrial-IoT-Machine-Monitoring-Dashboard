@@ -11,9 +11,19 @@ import {
   ErrorCode,
 } from './core/index.js';
 import { healthRoutes } from './routes/healthRoutes.js';
-import { createMachinesModule } from './modules/machines/index.js';
+import {
+  createMachinesModule,
+  MongooseMachineRepository,
+} from './modules/machines/index.js';
+import {
+  createFloorsModule,
+  MongooseFloorRepository,
+} from './modules/floors/index.js';
 
-export function createApp({ machinesDataFile = config.MACHINES_DATA_FILE } = {}) {
+export function createApp({
+  machineRepository = new MongooseMachineRepository(),
+  floorRepository = new MongooseFloorRepository(),
+} = {}) {
   const app = express();
 
   // Security & CORS Middlewares
@@ -34,11 +44,21 @@ export function createApp({ machinesDataFile = config.MACHINES_DATA_FILE } = {})
   app.use(correlationIdMiddleware);
   app.use(requestLoggerMiddleware);
 
-  // Health & API Routes
+  // Health Routes
   app.use('/', healthRoutes);
   app.use(config.API_PREFIX, healthRoutes);
 
-  const { router: machineRouter } = createMachinesModule({ dataFilePath: machinesDataFile });
+  // Business Modules
+  const { router: floorRouter } = createFloorsModule({
+    floorRepository,
+    machineRepository,
+  });
+  const { router: machineRouter } = createMachinesModule({
+    machineRepository,
+    floorRepository,
+  });
+
+  app.use(`${config.API_PREFIX}/floors`, floorRouter);
   app.use(`${config.API_PREFIX}/machines`, machineRouter);
 
   // 404 Handler

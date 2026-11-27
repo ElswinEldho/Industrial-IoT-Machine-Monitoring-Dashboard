@@ -7,9 +7,9 @@ import { cn } from '@/lib/utils/cn';
  */
 export function LoadingState({ message = 'Loading…', className }) {
   return (
-    <div className={cn('flex flex-col items-center justify-center gap-3 py-16 text-slate-500', className)}>
+    <div className={cn('flex flex-col items-center justify-center gap-3 py-16 text-[#374151]', className)}>
       <Spinner size="lg" />
-      <p className="text-sm">{message}</p>
+      <p className="text-sm font-medium">{message}</p>
     </div>
   );
 }

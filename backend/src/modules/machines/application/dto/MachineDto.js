@@ -6,5 +6,8 @@ export function toMachineDto(machine) {
     temperature: machine.temperature,
     vibration: machine.vibration,
     lastUpdated: machine.lastUpdated,
+    floorId: machine.floorId ?? null,
+    isAcknowledged: Boolean(machine.isAcknowledged),
+    acknowledgedAt: machine.acknowledgedAt ?? null,
   };
 }

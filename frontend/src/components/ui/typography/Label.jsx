@@ -8,7 +8,7 @@ export function Label({ htmlFor, required = false, className, children, ...props
   return (
     <label
       htmlFor={htmlFor}
-      className={cn('block text-sm font-medium text-slate-700', className)}
+      className={cn('block text-sm font-medium text-[#374151]', className)}
       {...props}
     >
       {children}

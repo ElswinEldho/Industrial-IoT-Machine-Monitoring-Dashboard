@@ -20,11 +20,11 @@ const paddingClasses = {
  */
 export function Card({ title, description, footer, padding = 'md', className, children }) {
   return (
-    <div className={cn('rounded-xl border border-slate-200 bg-white shadow-sm', className)}>
+    <div className={cn('rounded-xl border border-[#CBD5E1] bg-white shadow-sm', className)}>
       {(title || description) && (
-        <div className={cn('border-b border-slate-100', paddingClasses[padding] ?? paddingClasses.md)}>
-          {title && <h3 className="font-semibold text-slate-800">{title}</h3>}
-          {description && <p className="mt-1 text-sm text-slate-500">{description}</p>}
+        <div className={cn('border-b border-slate-200', paddingClasses[padding] ?? paddingClasses.md)}>
+          {title && <h3 className="font-semibold text-[#111827]">{title}</h3>}
+          {description && <p className="mt-1 text-sm text-[#4B5563]">{description}</p>}
         </div>
       )}
       <div className={cn(paddingClasses[padding] ?? paddingClasses.md)}>{children}</div>

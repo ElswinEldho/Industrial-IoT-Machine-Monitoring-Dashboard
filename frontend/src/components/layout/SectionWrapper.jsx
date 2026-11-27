@@ -14,10 +14,10 @@ export function SectionWrapper({ title, description, actions, className, childre
   return (
     <section className={cn('space-y-4', className)}>
       {(title || actions) && (
-        <div className="flex items-center justify-between pb-2 border-b border-slate-100">
+        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200">
           <div>
-            {title && <h3 className="text-lg font-semibold text-slate-800">{title}</h3>}
-            {description && <p className="text-sm text-slate-500">{description}</p>}
+            {title && <h2 className="text-lg sm:text-xl font-semibold text-[#111827]">{title}</h2>}
+            {description && <p className="mt-0.5 text-sm text-[#4B5563]">{description}</p>}
           </div>
           {actions && <div className="flex items-center gap-2">{actions}</div>}
         </div>

@@ -12,24 +12,24 @@ import { TrendingUp, TrendingDown, Minus } from 'lucide-react';
  *   className?: string
  * }} props
  */
-export function StatCard({ label, value, change, changeType = 'neutral', icon, className }) {
+export function StatCard({ label, value, change, changeType = 'neutral', icon, iconClassName, className }) {
   const changeConfig = {
-    positive: { color: 'text-green-600', Icon: TrendingUp },
-    negative: { color: 'text-red-600', Icon: TrendingDown },
-    neutral: { color: 'text-slate-500', Icon: Minus },
+    positive: { color: 'text-green-700', Icon: TrendingUp },
+    negative: { color: 'text-red-700', Icon: TrendingDown },
+    neutral: { color: 'text-[#4B5563]', Icon: Minus },
   };
 
   const { color, Icon: ChangeIcon } = changeConfig[changeType] ?? changeConfig.neutral;
 
   return (
-    <div className={cn('rounded-xl border border-slate-200 bg-white p-6 shadow-sm', className)}>
+    <div className={cn('glass-card rounded-2xl p-5 transition-shadow hover:shadow-md', className)}>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-sm font-medium text-slate-500 truncate">{label}</p>
-          <p className="mt-1 text-2xl font-bold text-slate-900 tabular-nums">{value}</p>
+          <p className="text-sm font-medium text-[#374151] truncate">{label}</p>
+          <p className="mt-1.5 text-2xl sm:text-[26px] font-bold text-[#111827] tabular-nums">{value}</p>
         </div>
         {icon && (
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+          <div className={cn('flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-600', iconClassName)}>
             {icon}
           </div>
         )}

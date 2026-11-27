@@ -7,13 +7,13 @@ export class UpdateMachineStatusUseCase {
   }
 
   async execute(id, status) {
-    const machine = await this.machineRepository.findById(id);
-    if (!machine) {
+    const updated = await this.machineRepository.updateById(id, (machine) => {
+      machine.updateStatus(status);
+    });
+    if (!updated) {
       throw new NotFoundError('Machine', id);
     }
 
-    machine.updateStatus(status);
-    const updated = await this.machineRepository.save(machine);
     return toMachineDto(updated);
   }
 }

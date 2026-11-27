@@ -2,33 +2,26 @@ import { cn } from '@/lib/utils/cn';
 import { Spinner } from '@/components/ui/feedback/Spinner';
 
 const variantClasses = {
-  primary: 'bg-brand-600 text-white hover:bg-brand-700 focus-visible:ring-brand-500 disabled:bg-brand-300',
-  secondary: 'bg-slate-100 text-slate-700 hover:bg-slate-200 focus-visible:ring-slate-400 disabled:bg-slate-50 disabled:text-slate-400',
-  danger: 'bg-red-600 text-white hover:bg-red-700 focus-visible:ring-red-500 disabled:bg-red-300',
-  ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 focus-visible:ring-slate-400 disabled:text-slate-300',
-  outline: 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus-visible:ring-slate-400 disabled:text-slate-400 disabled:border-slate-200',
+  primary:
+    'bg-[#2563EB] text-white border border-transparent font-semibold hover:bg-[#1D4ED8] focus-visible:ring-[#2563EB] disabled:bg-blue-400',
+  secondary:
+    'bg-white/75 backdrop-blur-sm text-[#1E293B] border border-[#CBD5E1] font-medium hover:bg-[#F1F5F9] hover:border-[#94A3B8] focus-visible:ring-[#2563EB] disabled:bg-white/50 disabled:text-[#6B7280]',
+  destructive:
+    'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] font-semibold hover:bg-[#FEE2E2] hover:border-[#FCA5A5] focus-visible:ring-[#DC2626] disabled:opacity-60',
+  danger:
+    'bg-[#FEF2F2] text-[#DC2626] border border-[#FECACA] font-semibold hover:bg-[#FEE2E2] hover:border-[#FCA5A5] focus-visible:ring-[#DC2626] disabled:opacity-60',
+  ghost:
+    'bg-transparent text-[#374151] border border-transparent font-medium hover:bg-white/60 hover:text-[#111827] focus-visible:ring-[#2563EB] disabled:text-[#6B7280]',
+  outline:
+    'bg-white/75 backdrop-blur-sm text-[#1E293B] border border-[#CBD5E1] font-medium hover:bg-[#F1F5F9] hover:border-[#94A3B8] focus-visible:ring-[#2563EB] disabled:text-[#6B7280]',
 };
 
 const sizeClasses = {
-  sm: 'h-8 px-3 text-xs gap-1.5',
-  md: 'h-10 px-4 text-sm gap-2',
-  lg: 'h-12 px-6 text-base gap-2',
+  sm: 'h-[34px] px-3 text-[13px] gap-1.5',
+  md: 'h-[38px] px-4 text-[14px] gap-2',
+  lg: 'h-[42px] px-5 text-[14px] gap-2',
 };
 
-/**
- * @param {{
- *   variant?: 'primary'|'secondary'|'danger'|'ghost'|'outline',
- *   size?: 'sm'|'md'|'lg',
- *   loading?: boolean,
- *   disabled?: boolean,
- *   leftIcon?: React.ReactNode,
- *   rightIcon?: React.ReactNode,
- *   onClick?: Function,
- *   type?: 'button'|'submit'|'reset',
- *   className?: string,
- *   children: React.ReactNode
- * }} props
- */
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -51,7 +44,7 @@ export function Button({
       disabled={isDisabled}
       aria-busy={loading}
       className={cn(
-        'inline-flex items-center justify-center rounded-lg font-medium',
+        'inline-flex items-center justify-center rounded-[9px] whitespace-nowrap',
         'transition-colors duration-150',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2',
         'disabled:cursor-not-allowed disabled:opacity-60',
@@ -64,10 +57,12 @@ export function Button({
       {loading ? (
         <Spinner size="sm" />
       ) : leftIcon ? (
-        <span className="shrink-0">{leftIcon}</span>
+        <span className="inline-flex shrink-0 items-center justify-center">{leftIcon}</span>
       ) : null}
-      <span>{children}</span>
-      {!loading && rightIcon && <span className="shrink-0">{rightIcon}</span>}
+      <span className="inline-flex items-center gap-2">{children}</span>
+      {!loading && rightIcon && (
+        <span className="inline-flex shrink-0 items-center justify-center">{rightIcon}</span>
+      )}
     </button>
   );
 }

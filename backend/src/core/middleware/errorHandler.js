@@ -5,6 +5,15 @@ import { config } from '../config/index.js';
 import { HttpStatus, ErrorCode } from '../constants/httpStatusCodes.js';
 
 export function errorHandlerMiddleware(err, req, res, _next) {
+  if (err?.type === 'entity.parse.failed') {
+    logger.warn({ err, correlationId: req.correlationId }, 'Malformed JSON request body');
+    return errorResponse(res, {
+      statusCode: HttpStatus.BAD_REQUEST,
+      code: ErrorCode.VALIDATION_ERROR,
+      message: 'Malformed JSON in request body.',
+    });
+  }
+
   if (err instanceof AppError) {
     if (!err.isOperational) {
       logger.error({ err, correlationId: req.correlationId }, 'Non-operational AppError');

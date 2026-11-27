@@ -51,7 +51,12 @@ export function ModalWrapper({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true">
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby={title ? 'modal-title' : undefined}
+    >
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity"
@@ -62,20 +67,24 @@ export function ModalWrapper({
       {/* Modal Dialog */}
       <div
         className={cn(
-          'relative w-full rounded-2xl bg-white p-6 shadow-xl border border-slate-100 z-10 space-y-4 animate-in fade-in zoom-in-95 duration-150',
+          'relative w-full max-h-[90vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-xl border border-slate-100 z-10 space-y-4 animate-in fade-in zoom-in-95 duration-150',
           sizeClasses[size] ?? sizeClasses.md,
           className
         )}
       >
         <div className="flex items-start justify-between">
           <div>
-            {title && <h3 className="text-lg font-semibold text-slate-900">{title}</h3>}
-            {description && <p className="text-sm text-slate-500 mt-1">{description}</p>}
+            {title && (
+              <h3 id="modal-title" className="text-lg font-semibold text-[#111827]">
+                {title}
+              </h3>
+            )}
+            {description && <p className="text-sm text-[#4B5563] mt-1">{description}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 rounded-lg p-1 transition-colors"
+            className="text-[#4B5563] hover:text-[#111827] hover:bg-slate-100 rounded-lg p-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
             aria-label="Close modal"
           >
             <X className="h-5 w-5" />
